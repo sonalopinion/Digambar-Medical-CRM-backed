@@ -5,6 +5,7 @@ using ElevateERP.API.Data;
 using ElevateERP.API.DTOs;
 using ElevateERP.API.Models;
 using ClosedXML.Excel;
+using ERPWEBAPI.Services;
 
 namespace ElevateERP.API.Controllers
 {
@@ -1190,41 +1191,33 @@ namespace ElevateERP.API.Controllers
 
     // ─── DSI ──────────────────────────────────────────────────────────────────
     [ApiController, Route("api/[controller]")]
-
     public class DSIController : ControllerBase
     {
         private readonly AppDbContext _db;
-        private readonly IWebHostEnvironment _env;
+        private readonly IStorageService _storage;
 
-        public DSIController(AppDbContext db, IWebHostEnvironment env)
+        public DSIController(
+            AppDbContext db,
+            IStorageService storage)
         {
             _db = db;
-            _env = env;
+            _storage = storage;
         }
 
-        // ── GET /api/DSI ────────────────────────────────────────────────────────
         [HttpGet]
-        public async Task<IActionResult> GetAll(
-            [FromQuery] int? staffId,
-            [FromQuery] DateTime? date)
+        public async Task<IActionResult> GetAll()
         {
-            var q = _db.DSIRecords
+            var list = await _db.DSIRecords
                 .Include(d => d.Staff)
-                .AsQueryable();
-
-            if (staffId.HasValue)
-                q = q.Where(d => d.StaffId == staffId.Value);
-            if (date.HasValue)
-                q = q.Where(d => d.RecordDate.Date == date.Value.Date);
-
-            var list = await q
                 .OrderByDescending(d => d.RecordDate)
                 .Select(d => new DSIDto
                 {
                     Id = d.Id,
                     StaffId = d.StaffId,
                     StaffName = d.Staff != null ? d.Staff.StaffName : "",
-                    Department = d.DepartmentId.HasValue ? d.DepartmentId.Value.ToString() : "",
+                    Department = d.DepartmentId.HasValue
+                        ? d.DepartmentId.Value.ToString()
+                        : "",
                     Problem = d.Problem,
                     Priority = d.Priority,
                     Message = d.Message,
@@ -1236,11 +1229,49 @@ namespace ElevateERP.API.Controllers
 
             return Ok(list);
         }
+
+        //[HttpGet]
+        //public async Task<IActionResult> GetAll(
+        //    [FromQuery] int? staffId,
+        //    [FromQuery] DateTime? date)
+        //{
+        //    var q = _db.DSIRecords
+        //        .Include(d => d.Staff)
+        //        .AsQueryable();
+
+        //    if (staffId.HasValue)
+        //        q = q.Where(d => d.StaffId == staffId.Value);
+
+        //    if (date.HasValue)
+        //        q = q.Where(d => d.RecordDate.Date == date.Value.Date);
+
+        //    var list = await q
+        //        .OrderByDescending(d => d.RecordDate)
+        //        .Select(d => new DSIDto
+        //        {
+        //            Id = d.Id,
+        //            StaffId = d.StaffId,
+        //            StaffName = d.Staff != null ? d.Staff.StaffName : "",
+        //            Department = d.DepartmentId.HasValue
+        //                ? d.DepartmentId.Value.ToString()
+        //                : "",
+        //            Problem = d.Problem,
+        //            Priority = d.Priority,
+        //            Message = d.Message,
+        //            IsSolved = d.IsSolved,
+        //            DocumentPath = d.DocumentPath,
+        //            RecordDate = d.RecordDate.ToString("dd/MMM/yyyy")
+        //        })
+        //        .ToListAsync();
+
+        //    return Ok(list);
+        //}
+
         [HttpPost]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> Create(
-    [FromForm] DSICreateDto dto,
-    IFormFile? document)
+            [FromForm] DSICreateDto dto,
+            IFormFile? document)
         {
             try
             {
@@ -1250,26 +1281,15 @@ namespace ElevateERP.API.Controllers
                 if (string.IsNullOrWhiteSpace(dto.Problem))
                     return BadRequest("Problem is required.");
 
-                // Parse IsSolved
-                var isSolved = dto.IsSolved?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
+                var isSolved =
+                    dto.IsSolved?.Equals("true",
+                    StringComparison.OrdinalIgnoreCase) ?? false;
 
                 string? docPath = null;
 
                 if (document != null && document.Length > 0)
                 {
-                    var webRoot = _env.WebRootPath
-                        ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-
-                    var uploads = Path.Combine(webRoot, "uploads", "dsi");
-                    Directory.CreateDirectory(uploads);
-
-                    var fileName = $"{Guid.NewGuid()}{Path.GetExtension(document.FileName)}";
-                    var filePath = Path.Combine(uploads, fileName);
-
-                    using var stream = System.IO.File.Create(filePath);
-                    await document.CopyToAsync(stream);
-
-                    docPath = $"/uploads/dsi/{fileName}";
+                    docPath = await _storage.UploadAsync(document);
                 }
 
                 var record = new DSIRecord
@@ -1281,10 +1301,9 @@ namespace ElevateERP.API.Controllers
                     Message = dto.Message ?? "",
                     IsSolved = isSolved,
                     DocumentPath = docPath,
-                    //RecordDate = dto.RecordDate == default ? DateTime.Today : dto.RecordDate
                     RecordDate = dto.RecordDate == default
-    ? DateTime.UtcNow
-    : dto.RecordDate.ToUniversalTime()
+                        ? DateTime.UtcNow
+                        : dto.RecordDate.ToUniversalTime()
                 };
 
                 _db.DSIRecords.Add(record);
@@ -1300,60 +1319,11 @@ namespace ElevateERP.API.Controllers
                 return StatusCode(500, new
                 {
                     Message = ex.Message,
-                    InnerException = ex.InnerException?.Message,
-                    StackTrace = ex.StackTrace
+                    InnerException = ex.InnerException?.Message
                 });
             }
         }
-        // ── POST /api/DSI ───────────────────────────────────────────────────────
-        //[HttpPost]
-        //[Consumes("multipart/form-data")]
-        //public async Task<IActionResult> Create(
-        //    [FromForm] DSICreateDto dto,
-        //    IFormFile? document)
-        //{
-        //    if (dto.StaffId <= 0)
-        //        return BadRequest("StaffId is required.");
-        //    if (string.IsNullOrWhiteSpace(dto.Problem))
-        //        return BadRequest("Problem is required.");
 
-        //    // FIX: parse IsSolved from string to avoid multipart bool-binding issues
-        //    var isSolved = dto.IsSolved?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
-
-        //    // FIX: guard WebRootPath null — happens when wwwroot folder doesn't exist
-        //    string? docPath = null;
-        //    if (document != null && document.Length > 0)
-        //    {
-        //        var webRoot = _env.WebRootPath
-        //            ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-        //        var uploads = Path.Combine(webRoot, "uploads", "dsi");
-        //        Directory.CreateDirectory(uploads);
-        //        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(document.FileName)}";
-        //        var filePath = Path.Combine(uploads, fileName);
-        //        using var stream = System.IO.File.Create(filePath);
-        //        await document.CopyToAsync(stream);
-        //        docPath = $"/uploads/dsi/{fileName}";
-        //    }
-
-        //    var record = new DSIRecord
-        //    {
-        //        StaffId = dto.StaffId,
-        //        DepartmentId = dto.DepartmentId,
-        //        Problem = dto.Problem,
-        //        Priority = dto.Priority,
-        //        Message = dto.Message ?? "",
-        //        IsSolved = isSolved,
-        //        DocumentPath = docPath,
-        //        RecordDate = dto.RecordDate == default ? DateTime.Today : dto.RecordDate
-        //    };
-
-        //    _db.DSIRecords.Add(record);
-        //    await _db.SaveChangesAsync();
-        //    return Ok(new { message = "DSI record added successfully." });
-        //}
-
-        // ── PUT /api/DSI/{id} ───────────────────────────────────────────────────
-        // PUT /api/DSI/{id}
         [HttpPut("{id}")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> Update(
@@ -1375,28 +1345,14 @@ namespace ElevateERP.API.Controllers
                 if (string.IsNullOrWhiteSpace(dto.Problem))
                     return BadRequest("Problem is required.");
 
-                var isSolved = dto.IsSolved?.Equals(
-                    "true",
+                var isSolved =
+                    dto.IsSolved?.Equals("true",
                     StringComparison.OrdinalIgnoreCase) ?? false;
 
-                // Upload new document if provided
                 if (document != null && document.Length > 0)
                 {
-                    var webRoot = _env.WebRootPath
-                        ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-
-                    var uploads = Path.Combine(webRoot, "uploads", "dsi");
-                    Directory.CreateDirectory(uploads);
-
-                    var fileName =
-                        $"{Guid.NewGuid()}{Path.GetExtension(document.FileName)}";
-
-                    var filePath = Path.Combine(uploads, fileName);
-
-                    using var stream = System.IO.File.Create(filePath);
-                    await document.CopyToAsync(stream);
-
-                    record.DocumentPath = $"/uploads/dsi/{fileName}";
+                    record.DocumentPath =
+                        await _storage.UploadAsync(document);
                 }
 
                 DateTime recordDate = dto.RecordDate == default
@@ -1404,15 +1360,11 @@ namespace ElevateERP.API.Controllers
                     : dto.RecordDate;
 
                 if (recordDate.Kind == DateTimeKind.Unspecified)
-                {
                     recordDate = DateTime.SpecifyKind(
                         recordDate,
                         DateTimeKind.Utc);
-                }
                 else
-                {
                     recordDate = recordDate.ToUniversalTime();
-                }
 
                 record.StaffId = dto.StaffId;
                 record.DepartmentId = dto.DepartmentId;
@@ -1434,89 +1386,352 @@ namespace ElevateERP.API.Controllers
                 return StatusCode(500, new
                 {
                     Message = ex.Message,
-                    InnerException = ex.InnerException?.Message,
-                    StackTrace = ex.StackTrace
+                    InnerException = ex.InnerException?.Message
                 });
             }
         }
-        //[HttpPut("{id}")]
-        //[Consumes("multipart/form-data")]
-        //public async Task<IActionResult> Update(
-        //    int id,
-        //    [FromForm] DSICreateDto dto,
-        //    IFormFile? document)
-        //{
-        //    var record = await _db.DSIRecords.FindAsync(id);
-        //    if (record == null) return NotFound();
 
-        //    // FIX: parse IsSolved from string to avoid multipart bool-binding issues
-        //    var isSolved = dto.IsSolved?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
-
-        //    // FIX: guard WebRootPath null
-        //    if (document != null && document.Length > 0)
-        //    {
-        //        var webRoot = _env.WebRootPath
-        //            ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
-        //        var uploads = Path.Combine(webRoot, "uploads", "dsi");
-        //        Directory.CreateDirectory(uploads);
-        //        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(document.FileName)}";
-        //        var filePath = Path.Combine(uploads, fileName);
-        //        using var stream = System.IO.File.Create(filePath);
-        //        await document.CopyToAsync(stream);
-        //        record.DocumentPath = $"/uploads/dsi/{fileName}";
-        //    }
-
-        //    record.StaffId = dto.StaffId;
-        //    record.DepartmentId = dto.DepartmentId;
-        //    record.Problem = dto.Problem;
-        //    record.Priority = dto.Priority;
-        //    record.Message = dto.Message ?? "";
-        //    record.IsSolved = isSolved;
-        //    record.RecordDate = dto.RecordDate == default ? record.RecordDate : dto.RecordDate;
-
-        //    await _db.SaveChangesAsync();
-        //    return Ok(new { message = "DSI record updated successfully." });
-        //}
-
-        // ── DELETE /api/DSI/{id} ────────────────────────────────────────────────
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
             var record = await _db.DSIRecords.FindAsync(id);
-            if (record == null) return NotFound();
+
+            if (record == null)
+                return NotFound();
+
             _db.DSIRecords.Remove(record);
             await _db.SaveChangesAsync();
+
             return Ok(new { message = "Deleted successfully." });
         }
-
-        // ── GET /api/DSI/export — returns CSV ──────────────────────────────────
-        [HttpGet("export")]
-        public async Task<IActionResult> Export()
-        {
-            var list = await _db.DSIRecords
-                .Include(d => d.Staff)
-                .OrderByDescending(d => d.RecordDate)
-                .ToListAsync();
-
-            var sb = new System.Text.StringBuilder();
-            sb.AppendLine("Staff Name,Department,Priority,Problem,Message,Status,Date");
-
-            foreach (var d in list)
-            {
-                sb.AppendLine(
-                    $"\"{d.Staff?.StaffName}\"," +
-                    $"\"{d.DepartmentId}\"," +
-                    $"{d.Priority}," +
-                    $"\"{d.Problem}\"," +
-                    $"\"{d.Message}\"," +
-                    $"{(d.IsSolved ? "Solved" : "Unsolved")}," +
-                    $"{d.RecordDate:dd/MMM/yyyy}");
-            }
-
-            var bytes = System.Text.Encoding.UTF8.GetBytes(sb.ToString());
-            return File(bytes, "text/csv", "DSI_Export.csv");
-        }
     }
+
+    //public class DSIController : ControllerBase
+    //{
+    //    private readonly AppDbContext _db;
+    //    private readonly IWebHostEnvironment _env;
+
+    //    public DSIController(AppDbContext db, IWebHostEnvironment env)
+    //    {
+    //        _db = db;
+    //        _env = env;
+    //    }
+
+    //    // ── GET /api/DSI ────────────────────────────────────────────────────────
+    //    [HttpGet]
+    //    public async Task<IActionResult> GetAll(
+    //        [FromQuery] int? staffId,
+    //        [FromQuery] DateTime? date)
+    //    {
+    //        var q = _db.DSIRecords
+    //            .Include(d => d.Staff)
+    //            .AsQueryable();
+
+    //        if (staffId.HasValue)
+    //            q = q.Where(d => d.StaffId == staffId.Value);
+    //        if (date.HasValue)
+    //            q = q.Where(d => d.RecordDate.Date == date.Value.Date);
+
+    //        var list = await q
+    //            .OrderByDescending(d => d.RecordDate)
+    //            .Select(d => new DSIDto
+    //            {
+    //                Id = d.Id,
+    //                StaffId = d.StaffId,
+    //                StaffName = d.Staff != null ? d.Staff.StaffName : "",
+    //                Department = d.DepartmentId.HasValue ? d.DepartmentId.Value.ToString() : "",
+    //                Problem = d.Problem,
+    //                Priority = d.Priority,
+    //                Message = d.Message,
+    //                IsSolved = d.IsSolved,
+    //                DocumentPath = d.DocumentPath,
+    //                RecordDate = d.RecordDate.ToString("dd/MMM/yyyy")
+    //            })
+    //            .ToListAsync();
+
+    //        return Ok(list);
+    //    }
+    //    [HttpPost]
+    //    [Consumes("multipart/form-data")]
+    //    public async Task<IActionResult> Create(
+    //[FromForm] DSICreateDto dto,
+    //IFormFile? document)
+    //    {
+    //        try
+    //        {
+    //            if (dto.StaffId <= 0)
+    //                return BadRequest("StaffId is required.");
+
+    //            if (string.IsNullOrWhiteSpace(dto.Problem))
+    //                return BadRequest("Problem is required.");
+
+    //            // Parse IsSolved
+    //            var isSolved = dto.IsSolved?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
+
+    //            string? docPath = null;
+
+    //            if (document != null && document.Length > 0)
+    //            {
+    //                var webRoot = _env.WebRootPath
+    //                    ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+
+    //                var uploads = Path.Combine(webRoot, "uploads", "dsi");
+    //                Directory.CreateDirectory(uploads);
+
+    //                var fileName = $"{Guid.NewGuid()}{Path.GetExtension(document.FileName)}";
+    //                var filePath = Path.Combine(uploads, fileName);
+
+    //                using var stream = System.IO.File.Create(filePath);
+    //                await document.CopyToAsync(stream);
+
+    //                docPath = $"/uploads/dsi/{fileName}";
+    //            }
+
+    //            var record = new DSIRecord
+    //            {
+    //                StaffId = dto.StaffId,
+    //                DepartmentId = dto.DepartmentId,
+    //                Problem = dto.Problem,
+    //                Priority = dto.Priority,
+    //                Message = dto.Message ?? "",
+    //                IsSolved = isSolved,
+    //                DocumentPath = docPath,
+    //                //RecordDate = dto.RecordDate == default ? DateTime.Today : dto.RecordDate
+    //                RecordDate = dto.RecordDate == default
+    //? DateTime.UtcNow
+    //: dto.RecordDate.ToUniversalTime()
+    //            };
+
+    //            _db.DSIRecords.Add(record);
+    //            await _db.SaveChangesAsync();
+
+    //            return Ok(new
+    //            {
+    //                message = "DSI record added successfully."
+    //            });
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            return StatusCode(500, new
+    //            {
+    //                Message = ex.Message,
+    //                InnerException = ex.InnerException?.Message,
+    //                StackTrace = ex.StackTrace
+    //            });
+    //        }
+    //    }
+    //    // ── POST /api/DSI ───────────────────────────────────────────────────────
+    //    //[HttpPost]
+    //    //[Consumes("multipart/form-data")]
+    //    //public async Task<IActionResult> Create(
+    //    //    [FromForm] DSICreateDto dto,
+    //    //    IFormFile? document)
+    //    //{
+    //    //    if (dto.StaffId <= 0)
+    //    //        return BadRequest("StaffId is required.");
+    //    //    if (string.IsNullOrWhiteSpace(dto.Problem))
+    //    //        return BadRequest("Problem is required.");
+
+    //    //    // FIX: parse IsSolved from string to avoid multipart bool-binding issues
+    //    //    var isSolved = dto.IsSolved?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
+
+    //    //    // FIX: guard WebRootPath null — happens when wwwroot folder doesn't exist
+    //    //    string? docPath = null;
+    //    //    if (document != null && document.Length > 0)
+    //    //    {
+    //    //        var webRoot = _env.WebRootPath
+    //    //            ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+    //    //        var uploads = Path.Combine(webRoot, "uploads", "dsi");
+    //    //        Directory.CreateDirectory(uploads);
+    //    //        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(document.FileName)}";
+    //    //        var filePath = Path.Combine(uploads, fileName);
+    //    //        using var stream = System.IO.File.Create(filePath);
+    //    //        await document.CopyToAsync(stream);
+    //    //        docPath = $"/uploads/dsi/{fileName}";
+    //    //    }
+
+    //    //    var record = new DSIRecord
+    //    //    {
+    //    //        StaffId = dto.StaffId,
+    //    //        DepartmentId = dto.DepartmentId,
+    //    //        Problem = dto.Problem,
+    //    //        Priority = dto.Priority,
+    //    //        Message = dto.Message ?? "",
+    //    //        IsSolved = isSolved,
+    //    //        DocumentPath = docPath,
+    //    //        RecordDate = dto.RecordDate == default ? DateTime.Today : dto.RecordDate
+    //    //    };
+
+    //    //    _db.DSIRecords.Add(record);
+    //    //    await _db.SaveChangesAsync();
+    //    //    return Ok(new { message = "DSI record added successfully." });
+    //    //}
+
+    //    // ── PUT /api/DSI/{id} ───────────────────────────────────────────────────
+    //    // PUT /api/DSI/{id}
+    //    [HttpPut("{id}")]
+    //    [Consumes("multipart/form-data")]
+    //    public async Task<IActionResult> Update(
+    //        int id,
+    //        [FromForm] DSICreateDto dto,
+    //        IFormFile? document)
+    //    {
+    //        try
+    //        {
+    //            var record = await _db.DSIRecords
+    //                .FirstOrDefaultAsync(x => x.Id == id);
+
+    //            if (record == null)
+    //                return NotFound("DSI record not found.");
+
+    //            if (dto.StaffId <= 0)
+    //                return BadRequest("StaffId is required.");
+
+    //            if (string.IsNullOrWhiteSpace(dto.Problem))
+    //                return BadRequest("Problem is required.");
+
+    //            var isSolved = dto.IsSolved?.Equals(
+    //                "true",
+    //                StringComparison.OrdinalIgnoreCase) ?? false;
+
+    //            // Upload new document if provided
+    //            if (document != null && document.Length > 0)
+    //            {
+    //                var webRoot = _env.WebRootPath
+    //                    ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+
+    //                var uploads = Path.Combine(webRoot, "uploads", "dsi");
+    //                Directory.CreateDirectory(uploads);
+
+    //                var fileName =
+    //                    $"{Guid.NewGuid()}{Path.GetExtension(document.FileName)}";
+
+    //                var filePath = Path.Combine(uploads, fileName);
+
+    //                using var stream = System.IO.File.Create(filePath);
+    //                await document.CopyToAsync(stream);
+
+    //                record.DocumentPath = $"/uploads/dsi/{fileName}";
+    //            }
+
+    //            DateTime recordDate = dto.RecordDate == default
+    //                ? record.RecordDate
+    //                : dto.RecordDate;
+
+    //            if (recordDate.Kind == DateTimeKind.Unspecified)
+    //            {
+    //                recordDate = DateTime.SpecifyKind(
+    //                    recordDate,
+    //                    DateTimeKind.Utc);
+    //            }
+    //            else
+    //            {
+    //                recordDate = recordDate.ToUniversalTime();
+    //            }
+
+    //            record.StaffId = dto.StaffId;
+    //            record.DepartmentId = dto.DepartmentId;
+    //            record.Problem = dto.Problem;
+    //            record.Priority = dto.Priority;
+    //            record.Message = dto.Message ?? "";
+    //            record.IsSolved = isSolved;
+    //            record.RecordDate = recordDate;
+
+    //            await _db.SaveChangesAsync();
+
+    //            return Ok(new
+    //            {
+    //                message = "DSI record updated successfully."
+    //            });
+    //        }
+    //        catch (Exception ex)
+    //        {
+    //            return StatusCode(500, new
+    //            {
+    //                Message = ex.Message,
+    //                InnerException = ex.InnerException?.Message,
+    //                StackTrace = ex.StackTrace
+    //            });
+    //        }
+    //    }
+    //    //[HttpPut("{id}")]
+    //    //[Consumes("multipart/form-data")]
+    //    //public async Task<IActionResult> Update(
+    //    //    int id,
+    //    //    [FromForm] DSICreateDto dto,
+    //    //    IFormFile? document)
+    //    //{
+    //    //    var record = await _db.DSIRecords.FindAsync(id);
+    //    //    if (record == null) return NotFound();
+
+    //    //    // FIX: parse IsSolved from string to avoid multipart bool-binding issues
+    //    //    var isSolved = dto.IsSolved?.Equals("true", StringComparison.OrdinalIgnoreCase) ?? false;
+
+    //    //    // FIX: guard WebRootPath null
+    //    //    if (document != null && document.Length > 0)
+    //    //    {
+    //    //        var webRoot = _env.WebRootPath
+    //    //            ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+    //    //        var uploads = Path.Combine(webRoot, "uploads", "dsi");
+    //    //        Directory.CreateDirectory(uploads);
+    //    //        var fileName = $"{Guid.NewGuid()}{Path.GetExtension(document.FileName)}";
+    //    //        var filePath = Path.Combine(uploads, fileName);
+    //    //        using var stream = System.IO.File.Create(filePath);
+    //    //        await document.CopyToAsync(stream);
+    //    //        record.DocumentPath = $"/uploads/dsi/{fileName}";
+    //    //    }
+
+    //    //    record.StaffId = dto.StaffId;
+    //    //    record.DepartmentId = dto.DepartmentId;
+    //    //    record.Problem = dto.Problem;
+    //    //    record.Priority = dto.Priority;
+    //    //    record.Message = dto.Message ?? "";
+    //    //    record.IsSolved = isSolved;
+    //    //    record.RecordDate = dto.RecordDate == default ? record.RecordDate : dto.RecordDate;
+
+    //    //    await _db.SaveChangesAsync();
+    //    //    return Ok(new { message = "DSI record updated successfully." });
+    //    //}
+
+    //    // ── DELETE /api/DSI/{id} ────────────────────────────────────────────────
+    //    [HttpDelete("{id}")]
+    //    public async Task<IActionResult> Delete(int id)
+    //    {
+    //        var record = await _db.DSIRecords.FindAsync(id);
+    //        if (record == null) return NotFound();
+    //        _db.DSIRecords.Remove(record);
+    //        await _db.SaveChangesAsync();
+    //        return Ok(new { message = "Deleted successfully." });
+    //    }
+
+    //    // ── GET /api/DSI/export — returns CSV ──────────────────────────────────
+    //    [HttpGet("export")]
+    //    public async Task<IActionResult> Export()
+    //    {
+    //        var list = await _db.DSIRecords
+    //            .Include(d => d.Staff)
+    //            .OrderByDescending(d => d.RecordDate)
+    //            .ToListAsync();
+
+    //        var sb = new System.Text.StringBuilder();
+    //        sb.AppendLine("Staff Name,Department,Priority,Problem,Message,Status,Date");
+
+    //        foreach (var d in list)
+    //        {
+    //            sb.AppendLine(
+    //                $"\"{d.Staff?.StaffName}\"," +
+    //                $"\"{d.DepartmentId}\"," +
+    //                $"{d.Priority}," +
+    //                $"\"{d.Problem}\"," +
+    //                $"\"{d.Message}\"," +
+    //                $"{(d.IsSolved ? "Solved" : "Unsolved")}," +
+    //                $"{d.RecordDate:dd/MMM/yyyy}");
+    //        }
+
+    //        var bytes = System.Text.Encoding.UTF8.GetBytes(sb.ToString());
+    //        return File(bytes, "text/csv", "DSI_Export.csv");
+    //    }
+    //}
 
     // ─── MOTIVATIONAL MESSAGES ────────────────────────────────────────────────
     [ApiController, Route("api/[controller]")]

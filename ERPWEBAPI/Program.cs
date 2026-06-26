@@ -132,6 +132,8 @@
 using Microsoft.EntityFrameworkCore;
 using ElevateERP.API.Data;
 using Microsoft.AspNetCore.Diagnostics;
+using ERPWEBAPI.Services;
+using ERPWEBAPI.Models;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -171,6 +173,12 @@ builder.Services.AddControllers();
 // Swagger
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
+
+//supabase
+builder.Services.AddScoped<IStorageService, SupabaseStorageService>();
+builder.Services.Configure<SupabaseSettings>(
+    builder.Configuration.GetSection("Supabase"));
+builder.Services.AddHttpClient();
 
 var app = builder.Build();
 

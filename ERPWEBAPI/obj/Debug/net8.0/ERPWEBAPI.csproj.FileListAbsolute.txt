@@ -240,6 +240,14 @@ D:\FullSatckFlutter\ERP\ERPWEBAPI\ERPWEBAPI\obj\Debug\net8.0\refint\ERPWEBAPI.dl
 D:\FullSatckFlutter\ERP\ERPWEBAPI\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.pdb
 D:\FullSatckFlutter\ERP\ERPWEBAPI\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.genruntimeconfig.cache
 D:\FullSatckFlutter\ERP\ERPWEBAPI\ERPWEBAPI\obj\Debug\net8.0\ref\ERPWEBAPI.dll
+D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.csproj.AssemblyReference.cache
+D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.GeneratedMSBuildEditorConfig.editorconfig
+D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.AssemblyInfoInputs.cache
+D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.AssemblyInfo.cs
+D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.csproj.CoreCompileInputs.cache
+D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.MvcApplicationPartsAssemblyInfo.cs
+D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.MvcApplicationPartsAssemblyInfo.cache
+D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.sourcelink.json
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\bin\Debug\net8.0\appsettings.Development.json
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\bin\Debug\net8.0\appsettings.json
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\bin\Debug\net8.0\ERPWEBAPI.staticwebassets.runtime.json
@@ -341,14 +349,6 @@ D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\bin\D
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\bin\Debug\net8.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\bin\Debug\net8.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\bin\Debug\net8.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
-D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.csproj.AssemblyReference.cache
-D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.GeneratedMSBuildEditorConfig.editorconfig
-D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.AssemblyInfoInputs.cache
-D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.AssemblyInfo.cs
-D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.csproj.CoreCompileInputs.cache
-D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.MvcApplicationPartsAssemblyInfo.cs
-D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.MvcApplicationPartsAssemblyInfo.cache
-D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\ERPWEBAPI.sourcelink.json
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\staticwebassets.build.json
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\staticwebassets.development.json
 D:\Aftab freelancing\Medical ERP\ERP\Digambar-Medical-CRM-backed\ERPWEBAPI\obj\Debug\net8.0\staticwebassets\msbuild.ERPWEBAPI.Microsoft.AspNetCore.StaticWebAssets.props

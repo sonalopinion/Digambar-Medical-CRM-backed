@@ -56,7 +56,7 @@ namespace ERPWEBAPI.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            PasswordHash = "$2a$11$iBkXJ49TSB66va7OH0/jP.n4NX/MEU3D2LoQZuNWWQ.bt4K4nkSIG",
+                            PasswordHash = "$2a$11$exct5MCV6CzA13DOUDF0buzIaZ0OSxGdCPPYoegAz74GzmWQMQ0dq",
                             Role = "Admin",
                             Username = "admin"
                         });
