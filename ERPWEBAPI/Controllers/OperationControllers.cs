@@ -1404,6 +1404,54 @@ namespace ElevateERP.API.Controllers
 
             return Ok(new { message = "Deleted successfully." });
         }
+
+        [HttpGet("export")]
+        public async Task<IActionResult> Export()
+        {
+            var data = await _db.DSIRecords
+                .Include(x => x.Staff)
+                .OrderByDescending(x => x.RecordDate)
+                .ToListAsync();
+
+            using var workbook = new XLWorkbook();
+
+            var worksheet = workbook.Worksheets.Add("DSI");
+
+            worksheet.Cell(1, 1).Value = "Staff Name";
+            worksheet.Cell(1, 2).Value = "Department";
+            worksheet.Cell(1, 3).Value = "Problem";
+            worksheet.Cell(1, 4).Value = "Priority";
+            worksheet.Cell(1, 5).Value = "Message";
+            worksheet.Cell(1, 6).Value = "Status";
+            worksheet.Cell(1, 7).Value = "Record Date";
+
+            int row = 2;
+
+            foreach (var item in data)
+            {
+                worksheet.Cell(row, 1).Value = item.Staff?.StaffName;
+                worksheet.Cell(row, 2).Value = item.DepartmentId;
+                worksheet.Cell(row, 3).Value = item.Problem;
+                worksheet.Cell(row, 4).Value = item.Priority;
+                worksheet.Cell(row, 5).Value = item.Message;
+                worksheet.Cell(row, 6).Value = item.IsSolved ? "Solved" : "Unsolved";
+                worksheet.Cell(row, 7).Value = item.RecordDate.ToString("dd/MMM/yyyy");
+
+                row++;
+            }
+
+            using var stream = new MemoryStream();
+
+            workbook.SaveAs(stream);
+
+            stream.Position = 0;
+
+            return File(
+                stream.ToArray(),
+                "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                $"DSI_{DateTime.Now:yyyyMMddHHmmss}.xlsx");
+        }
+
     }
 
     //public class DSIController : ControllerBase
