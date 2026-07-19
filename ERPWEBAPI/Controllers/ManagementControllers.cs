@@ -51,7 +51,7 @@ namespace ElevateERP.API.Controllers
                     Id = sr.Id,
                     StaffId = sr.StaffId,
                     StaffName = sr.Staff != null ? sr.Staff.StaffName : "",
-                    PointsValue = sr.PointsValue,
+                    PointsValue = sr.PointsVal,
                     Notes = sr.Notes,
                     AwardedAt = sr.AwardedAt
                 })
@@ -70,7 +70,7 @@ namespace ElevateERP.API.Controllers
             var sr = new StaffReward
             {
                 StaffId = dto.StaffId,
-                PointsValue = dto.PointsValue,
+                PointsVal = dto.PointsValue,
                 Notes = dto.Notes ?? "",
                 AwardedAt = ParseDateUtc(dto.AwardedAt)
             };
@@ -93,7 +93,7 @@ namespace ElevateERP.API.Controllers
                 return NotFound($"StaffReward with id {id} not found.");
 
             sr.StaffId = dto.StaffId;
-            sr.PointsValue = dto.PointsValue;
+            sr.PointsVal = dto.PointsValue;
             sr.Notes = dto.Notes ?? "";
             sr.AwardedAt = ParseDateUtc(dto.AwardedAt);
 

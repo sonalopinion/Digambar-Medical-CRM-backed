@@ -7,16 +7,24 @@
       "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\controllers\\operationcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\controllers\\managementcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\controllers\\managementcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\migrations\\20260613140651_addcustomertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\migrations\\20260613140651_addcustomertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\migrations\\20260626084338_adddocumentpath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\migrations\\20260626084338_adddocumentpath.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\migrations\\20260719112942_addpointsvalue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\migrations\\20260719112942_addpointsvalue.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\controllers\\managementcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\controllers\\managementcontrollers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\models\\models.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -27,12 +35,12 @@
       "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\dtos\\dtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+      "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\migrations\\20260522165349_updateperformancetable.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\migrations\\20260522165349_updateperformancetable.designer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\migrations\\20260613140651_addcustomertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\migrations\\20260613140651_addcustomertable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|d:\\aftab freelancing\\medical erp\\erp\\digambar-medical-crm-backed\\erpwebapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{CB592C01-6278-4815-9960-BE80AF140AE3}|ERPWEBAPI\\ERPWEBAPI.csproj|solutionrelative:erpwebapi\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     }
   ],
   "DocumentGroupContainers": [
@@ -42,11 +50,37 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "20260719112942_AddPointsValue.cs",
+              "DocumentMoniker": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Migrations\\20260719112942_AddPointsValue.cs",
+              "RelativeDocumentMoniker": "ERPWEBAPI\\Migrations\\20260719112942_AddPointsValue.cs",
+              "ToolTip": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Migrations\\20260719112942_AddPointsValue.cs",
+              "RelativeToolTip": "ERPWEBAPI\\Migrations\\20260719112942_AddPointsValue.cs",
+              "ViewState": "AgIAABAAAAAAAAAAAAAqwCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-19T11:29:43.878Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "20260522165349_UpdatePerformanceTable.Designer.cs",
+              "DocumentMoniker": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Migrations\\20260522165349_UpdatePerformanceTable.Designer.cs",
+              "RelativeDocumentMoniker": "ERPWEBAPI\\Migrations\\20260522165349_UpdatePerformanceTable.Designer.cs",
+              "ToolTip": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Migrations\\20260522165349_UpdatePerformanceTable.Designer.cs",
+              "RelativeToolTip": "ERPWEBAPI\\Migrations\\20260522165349_UpdatePerformanceTable.Designer.cs",
+              "ViewState": "AgIAAJ8BAAAAAAAAAAAgwLYBAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-19T10:46:26.754Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -58,55 +92,60 @@
               "RelativeToolTip": "ERPWEBAPI\\Migrations\\20260626084338_AddDocumentPath.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-26T08:43:38.781Z"
+              "WhenOpened": "2026-06-26T08:43:38.781Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
               "Title": "20260613140651_AddCustomerTable.cs",
               "DocumentMoniker": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Migrations\\20260613140651_AddCustomerTable.cs",
               "RelativeDocumentMoniker": "ERPWEBAPI\\Migrations\\20260613140651_AddCustomerTable.cs",
               "ToolTip": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Migrations\\20260613140651_AddCustomerTable.cs",
               "RelativeToolTip": "ERPWEBAPI\\Migrations\\20260613140651_AddCustomerTable.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAaAAAAAAAAAA==",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAqwFIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-13T14:06:51.861Z"
+              "WhenOpened": "2026-06-13T14:06:51.861Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "Models.cs",
               "DocumentMoniker": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Models\\Models.cs",
               "RelativeDocumentMoniker": "ERPWEBAPI\\Models\\Models.cs",
               "ToolTip": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Models\\Models.cs",
               "RelativeToolTip": "ERPWEBAPI\\Models\\Models.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAYwFsAAAAcAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-13T14:02:34.511Z"
+              "WhenOpened": "2026-06-13T14:02:34.511Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "ManagementControllers.cs",
               "DocumentMoniker": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Controllers\\ManagementControllers.cs",
               "RelativeDocumentMoniker": "ERPWEBAPI\\Controllers\\ManagementControllers.cs",
               "ToolTip": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Controllers\\ManagementControllers.cs",
               "RelativeToolTip": "ERPWEBAPI\\Controllers\\ManagementControllers.cs",
-              "ViewState": "AgIAACwAAAAAAAAAAAAYwDoAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAADsAAAAAAAAAAAASwEcAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-13T14:00:24.207Z"
+              "WhenOpened": "2026-06-13T14:00:24.207Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "DTOs.cs",
               "DocumentMoniker": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\DTOs\\DTOs.cs",
               "RelativeDocumentMoniker": "ERPWEBAPI\\DTOs\\DTOs.cs",
               "ToolTip": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\DTOs\\DTOs.cs",
               "RelativeToolTip": "ERPWEBAPI\\DTOs\\DTOs.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAALkAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAJAAAAAAAAAAAAAYwJcAAAAzAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-06T17:19:21.88Z"
+              "WhenOpened": "2026-06-06T17:19:21.88Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -116,14 +155,14 @@
               "RelativeDocumentMoniker": "ERPWEBAPI\\Controllers\\OperationControllers.cs",
               "ToolTip": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Controllers\\OperationControllers.cs",
               "RelativeToolTip": "ERPWEBAPI\\Controllers\\OperationControllers.cs",
-              "ViewState": "AgIAADgKAAAAAAAAAAAAwEYKAAAqAAAAAAAAAA==",
+              "ViewState": "AgIAAOcJAAAAAAAAAAAAAPUJAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-06T17:17:19.732Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 9,
               "Title": "appsettings.json",
               "DocumentMoniker": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\appsettings.json",
               "RelativeDocumentMoniker": "ERPWEBAPI\\appsettings.json",
@@ -135,15 +174,16 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Program.cs",
               "RelativeDocumentMoniker": "ERPWEBAPI\\Program.cs",
               "ToolTip": "D:\\Aftab freelancing\\Medical ERP\\ERP\\Digambar-Medical-CRM-backed\\ERPWEBAPI\\Program.cs",
               "RelativeToolTip": "ERPWEBAPI\\Program.cs",
-              "ViewState": "AgIAAKwAAAAAAAAAAAAYwLIAAAAbAAAAAAAAAA==",
+              "ViewState": "AgIAALoAAAAAAAAAAIAwwLwAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-06T05:03:10.91Z"
+              "WhenOpened": "2026-06-06T05:03:10.91Z",
+              "EditorCaption": ""
             }
           ]
         },

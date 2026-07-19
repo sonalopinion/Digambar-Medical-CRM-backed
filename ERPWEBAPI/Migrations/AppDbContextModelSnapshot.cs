@@ -56,7 +56,7 @@ namespace ERPWEBAPI.Migrations
                         {
                             Id = 1,
                             CreatedAt = new DateTime(2024, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc),
-                            PasswordHash = "$2a$11$exct5MCV6CzA13DOUDF0buzIaZ0OSxGdCPPYoegAz74GzmWQMQ0dq",
+                            PasswordHash = "$2a$11$mHxBkZ9HPGgdJ2bL/zMboOqQNTWZcmWgv6dwlBVXKi1kOSQRhaX6e",
                             Role = "Admin",
                             Username = "admin"
                         });
@@ -709,7 +709,7 @@ namespace ERPWEBAPI.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<int>("PointsValue")
+                    b.Property<int>("PointsVal")
                         .HasColumnType("integer");
 
                     b.Property<int?>("RewardId")

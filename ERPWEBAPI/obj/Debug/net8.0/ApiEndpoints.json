@@ -1,5 +1,23 @@
 [
   {
+    "ContainingType": "Program\u002B\u003C\u003Ec",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_3",
+    "RelativePath": "",
+    "HttpMethod": "GET",
+    "IsController": false,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.String",
+        "MediaTypes": [
+          "text/plain"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "ElevateERP.API.Controllers.AuthController",
     "Method": "Login",
     "RelativePath": "api/Auth/login",
@@ -174,18 +192,7 @@
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "staffId",
-        "Type": "System.Nullable\u00601[[System.Int32, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-        "IsRequired": false
-      },
-      {
-        "Name": "date",
-        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
-        "IsRequired": false
-      }
-    ],
+    "Parameters": [],
     "ReturnTypes": []
   },
   {
@@ -223,7 +230,7 @@
       },
       {
         "Name": "IsSolved",
-        "Type": "System.Boolean",
+        "Type": "System.String",
         "IsRequired": false
       },
       {
@@ -279,7 +286,7 @@
       },
       {
         "Name": "IsSolved",
-        "Type": "System.Boolean",
+        "Type": "System.String",
         "IsRequired": false
       },
       {
@@ -982,69 +989,6 @@
   },
   {
     "ContainingType": "ElevateERP.API.Controllers.RewardsController",
-    "Method": "GetAll",
-    "RelativePath": "api/Rewards",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "ElevateERP.API.Controllers.RewardsController",
-    "Method": "Create",
-    "RelativePath": "api/Rewards",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "ElevateERP.API.DTOs.RewardCreateDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "ElevateERP.API.Controllers.RewardsController",
-    "Method": "Update",
-    "RelativePath": "api/Rewards/{id}",
-    "HttpMethod": "PUT",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Int32",
-        "IsRequired": true
-      },
-      {
-        "Name": "dto",
-        "Type": "ElevateERP.API.DTOs.RewardCreateDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "ElevateERP.API.Controllers.RewardsController",
-    "Method": "Delete",
-    "RelativePath": "api/Rewards/{id}",
-    "HttpMethod": "DELETE",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Int32",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "ElevateERP.API.Controllers.RewardsController",
     "Method": "GetStaffRewards",
     "RelativePath": "api/Rewards/staff-rewards",
     "HttpMethod": "GET",
@@ -1070,6 +1014,43 @@
       {
         "Name": "dto",
         "Type": "ElevateERP.API.DTOs.StaffRewardCreateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ElevateERP.API.Controllers.RewardsController",
+    "Method": "UpdateStaffReward",
+    "RelativePath": "api/Rewards/staff-rewards/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ElevateERP.API.DTOs.StaffRewardCreateDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ElevateERP.API.Controllers.RewardsController",
+    "Method": "DeleteStaffReward",
+    "RelativePath": "api/Rewards/staff-rewards/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
         "IsRequired": true
       }
     ],
@@ -1238,6 +1219,27 @@
       {
         "Name": "id",
         "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ElevateERP.API.Controllers.StaffAttendanceController",
+    "Method": "Update",
+    "RelativePath": "api/StaffAttendance/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "ElevateERP.API.DTOs.CreateStaffAttendanceDto",
         "IsRequired": true
       }
     ],
@@ -1738,7 +1740,7 @@
   },
   {
     "ContainingType": "Program\u002B\u003C\u003Ec",
-    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_3",
+    "Method": "\u003C\u003CMain\u003E$\u003Eb__0_4",
     "RelativePath": "health",
     "HttpMethod": "GET",
     "IsController": false,

@@ -33,13 +33,6 @@ namespace ERPWEBAPI.Migrations
                 oldMaxLength: 500,
                 oldNullable: true);
 
-            migrationBuilder.AddColumn<int>(
-                name: "PointsValue",
-                table: "StaffRewards",
-                type: "integer",
-                nullable: false,
-                defaultValue: 0);
-
             migrationBuilder.UpdateData(
                 table: "AppUsers",
                 keyColumn: "Id",
@@ -60,10 +53,6 @@ namespace ERPWEBAPI.Migrations
         {
             migrationBuilder.DropForeignKey(
                 name: "FK_StaffRewards_Rewards_RewardId",
-                table: "StaffRewards");
-
-            migrationBuilder.DropColumn(
-                name: "PointsValue",
                 table: "StaffRewards");
 
             migrationBuilder.AlterColumn<int>(

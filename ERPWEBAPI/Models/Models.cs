@@ -89,7 +89,7 @@ namespace ElevateERP.API.Models
         public int StaffId { get; set; }
         public Staff? Staff { get; set; }
 
-        public int PointsValue { get; set; }   // points stored directly, no Reward FK needed
+        public int PointsVal { get; set; }   // points stored directly, no Reward FK needed
         public string Notes { get; set; } = "";
         public DateTime AwardedAt { get; set; }
     }
