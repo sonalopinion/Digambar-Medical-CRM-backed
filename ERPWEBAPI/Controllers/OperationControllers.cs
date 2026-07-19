@@ -2503,7 +2503,6 @@ namespace ElevateERP.API.Controllers
     }
     // ─── DASHBOARD ────────────────────────────────────────────────────────────
     [ApiController, Route("api/[controller]")]
-
     public class DashboardController : ControllerBase
     {
         private readonly AppDbContext _db;
@@ -2537,18 +2536,26 @@ namespace ElevateERP.API.Controllers
                     a.Status == "Absent");
 
             // Leaves Today
-            var leavesToday = await _db.Leaves
-                .CountAsync(l =>
-                    l.StartDate.Date <= today &&
-                    l.EndDate.Date >= today &&
-                    l.Status == "Approved");
+            //var leavesToday = await _db.Leaves
+            //    .CountAsync(l =>
+            //        l.StartDate.Date <= today &&
+            //        l.EndDate.Date >= today &&
+            //        l.Status == "Approved");
 
-            //// Tasks Due Today
-            //var tasksDue = await _db.Tasks
-            //    .CountAsync(t =>
-            //        t.DueDate.HasValue &&
-            //        t.DueDate.Value.Date == today &&
-            //        t.Status != "Done");
+            //        var leavesToday = await _db.Leaves.CountAsync(l =>
+            //(l.Status == "Approved" || l.Status == "Pending") &&
+            //l.StartDate.Date <= today &&
+            //l.EndDate.Date >= today);
+
+            //var leavesToday =  await _db.Leaves.CountAsync();
+            var records = await _db.Leaves
+    .Where(l => l.StartDate.Date <= today &&
+                l.EndDate.Date >= today)
+    .ToListAsync();
+
+            var leavesToday = records.Count;
+
+
             // Tasks Due Today
             var tasksDue = await _db.Tasks
                 .CountAsync(t =>
@@ -2561,21 +2568,20 @@ namespace ElevateERP.API.Controllers
                 .CountAsync();
 
             // New Feedbacks
-            var newFeedbacks = await _db.Feedbacks
-                .CountAsync(f =>
-                    f.CreatedAt.Date >= last7Days);
+            //var newFeedbacks = await _db.Feedbacks
+            //    .CountAsync(f =>
+            //        f.CreatedAt.Date >= last7Days);
+            var newFeedbacks = await _db.Feedbacks.CountAsync();
 
             // DSI Average Today
-            //var dsiToday = await _db.DSIRecords
-            //    .Where(d => d.RecordDate.Date == today)
-            //    .Select(d => d.Score)
-            //    .ToListAsync();
-            var dsiScore = await _db.DSIRecords
-    .CountAsync(d => d.RecordDate.Date == today);
 
-            //var dsiScore = dsiToday.Any()
-            //    ? Math.Round(dsiToday.Average(), 1)
-            //    : 0;
+            //        var dsiScore = await _db.DSIRecords
+            //.CountAsync(d => d.RecordDate.Date == today);
+
+
+            var dsiScore = await _db.DSIRecords
+                .CountAsync(d => d.RecordDate.Date == today && !d.IsSolved);
+
 
             // Leaderboard Top 5
             var leaderboard = await _db.DSIRecords
@@ -2629,5 +2635,132 @@ namespace ElevateERP.API.Controllers
             return Ok(response);
         }
     }
+
+    //public class DashboardController : ControllerBase
+    //{
+    //    private readonly AppDbContext _db;
+
+    //    public DashboardController(AppDbContext db)
+    //    {
+    //        _db = db;
+    //    }
+
+    //    [HttpGet("stats")]
+    //    public async Task<IActionResult> GetStats()
+    //    {
+    //        var today = DateTime.UtcNow.Date;
+    //        var last7Days = today.AddDays(-7);
+    //        var last30Days = today.AddDays(-30);
+
+    //        // Total Active Staff
+    //        var totalStaff = await _db.Staff
+    //            .CountAsync(s => s.IsActive);
+
+    //        // Present Today
+    //        var presentToday = await _db.Attendances
+    //            .CountAsync(a =>
+    //                a.Date.Date == today &&
+    //                a.Status == "Present");
+
+    //        // Clocked Out / Absent
+    //        var clockedOut = await _db.Attendances
+    //            .CountAsync(a =>
+    //                a.Date.Date == today &&
+    //                a.Status == "Absent");
+
+    //        // Leaves Today
+    //        var leavesToday = await _db.Leaves
+    //            .CountAsync(l =>
+    //                l.StartDate.Date <= today &&
+    //                l.EndDate.Date >= today &&
+    //                l.Status == "Approved");
+
+    //        //// Tasks Due Today
+    //        //var tasksDue = await _db.Tasks
+    //        //    .CountAsync(t =>
+    //        //        t.DueDate.HasValue &&
+    //        //        t.DueDate.Value.Date == today &&
+    //        //        t.Status != "Done");
+    //        // Tasks Due Today
+    //        var tasksDue = await _db.Tasks
+    //            .CountAsync(t =>
+    //                t.EndDate.HasValue &&
+    //                t.EndDate.Value.Date == today &&
+    //                t.Status != "Done");
+
+    //        // Pending Reviews
+    //        var pendingReviews = await _db.Performances
+    //            .CountAsync();
+
+    //        // New Feedbacks
+    //        var newFeedbacks = await _db.Feedbacks
+    //            .CountAsync(f =>
+    //                f.CreatedAt.Date >= last7Days);
+
+    //        // DSI Average Today
+    //        //var dsiToday = await _db.DSIRecords
+    //        //    .Where(d => d.RecordDate.Date == today)
+    //        //    .Select(d => d.Score)
+    //        //    .ToListAsync();
+    //        var dsiScore = await _db.DSIRecords
+    //.CountAsync(d => d.RecordDate.Date == today);
+
+    //        //var dsiScore = dsiToday.Any()
+    //        //    ? Math.Round(dsiToday.Average(), 1)
+    //        //    : 0;
+
+    //        // Leaderboard Top 5
+    //        var leaderboard = await _db.DSIRecords
+    //            .Where(d => d.RecordDate >= last30Days)
+    //            .Include(d => d.Staff)
+    //                .ThenInclude(s => s.Department)
+    //            .GroupBy(d => new
+    //            {
+    //                d.StaffId,
+    //                StaffName = d.Staff.StaffName,
+    //                Department = d.Staff.Department.DepartmentName
+    //            })
+    //            .Select(g => new LeaderboardEntry
+    //            {
+    //                StaffName = g.Key.StaffName,
+    //                Department = g.Key.Department,
+    //                Score = g.Count()
+    //                //Score = (int)g.Average(x => x.Score)
+    //            })
+    //            .OrderByDescending(x => x.Score)
+    //            .Take(5)
+    //            .ToListAsync();
+
+    //        // Birthdays
+    //        var birthdays = await _db.Staff
+    //            .Where(s =>
+    //                s.IsActive &&
+    //                s.DateOfBirth.HasValue &&
+    //                s.DateOfBirth.Value.Month == today.Month)
+    //            .Select(s => new BirthdayEntry
+    //            {
+    //                StaffName = s.StaffName,
+    //                DateOfBirth = s.DateOfBirth.Value
+    //            })
+    //            .ToListAsync();
+
+    //        var response = new DashboardStatsDto
+    //        {
+    //            TotalStaff = totalStaff,
+    //            PresentToday = presentToday,
+    //            ClockedOut = clockedOut,
+    //            LeavesToday = leavesToday,
+    //            TasksDue = tasksDue,
+    //            PendingReviews = pendingReviews,
+    //            NewFeedbacks = newFeedbacks,
+    //            DSIScore = dsiScore,
+    //            Leaderboard = leaderboard,
+    //            Birthdays = birthdays
+    //        };
+
+    //        return Ok(response);
+    //    }
+    //}
+
 }
 
