@@ -2463,43 +2463,128 @@ namespace ElevateERP.API.Controllers
         }
 
         // POST api/hrpolicy/bulk-upload
+        // [HttpPost("bulk-upload")]
+        // public async Task<IActionResult> BulkUpload(IFormFile file)
+        // {
+        //     if (file == null || file.Length == 0)
+        //         return BadRequest("No file uploaded.");
+
+        //     //var allowedExtensions = new[] { ".csv", ".xlsx" };
+        //     var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
+        //     //if (!allowedExtensions.Contains(ext))
+        //         //return BadRequest("Only .csv or .xlsx files are supported.");
+
+        //     // CSV parsing example — swap for EPPlus/ClosedXML for xlsx
+        //     using var reader = new StreamReader(file.OpenReadStream());
+        //     var policies = new List<HRPolicy>();
+        //     string? line;
+        //     bool isHeader = true;
+        //     while ((line = await reader.ReadLineAsync()) != null)
+        //     {
+        //         if (isHeader) { isHeader = false; continue; } // skip header row
+        //         var cols = line.Split(',');
+        //         if (cols.Length < 3) continue;
+        //         policies.Add(new HRPolicy
+        //         {
+        //             PolicyName = cols[0].Trim(),
+        //             Department = cols[1].Trim(),
+        //             GoogleDriveLink = cols[2].Trim(),
+        //             IsActive = true,
+        //             CreatedAt = DateTime.UtcNow,
+        //             UpdatedAt = DateTime.UtcNow
+        //         });
+        //     }
+
+        //     if (policies.Count == 0) return BadRequest("No valid rows found in file.");
+        //     _db.HRPolicies.AddRange(policies);
+        //     await _db.SaveChangesAsync();
+        //     return Ok(new { imported = policies.Count });
+        // }
+        // POST api/hrpolicy/bulk-upload
         [HttpPost("bulk-upload")]
         public async Task<IActionResult> BulkUpload(IFormFile file)
         {
             if (file == null || file.Length == 0)
                 return BadRequest("No file uploaded.");
-
-            //var allowedExtensions = new[] { ".csv", ".xlsx" };
+        
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-            //if (!allowedExtensions.Contains(ext))
-                //return BadRequest("Only .csv or .xlsx files are supported.");
-
-            // CSV parsing example — swap for EPPlus/ClosedXML for xlsx
-            using var reader = new StreamReader(file.OpenReadStream());
-            var policies = new List<HRPolicy>();
-            string? line;
-            bool isHeader = true;
-            while ((line = await reader.ReadLineAsync()) != null)
+        
+            // PDF and Image Upload
+            if (ext == ".pdf" || ext == ".jpg" ||
+                ext == ".jpeg" || ext == ".png" ||
+                ext == ".webp")
             {
-                if (isHeader) { isHeader = false; continue; } // skip header row
-                var cols = line.Split(',');
-                if (cols.Length < 3) continue;
-                policies.Add(new HRPolicy
+                var uploadFolder = Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    "wwwroot",
+                    "uploads",
+                    "HRPolicy"
+                );
+        
+                if (!Directory.Exists(uploadFolder))
+                    Directory.CreateDirectory(uploadFolder);
+        
+                var fileName = $"{Guid.NewGuid()}{ext}";
+                var filePath = Path.Combine(uploadFolder, fileName);
+        
+                using (var stream = new FileStream(filePath, FileMode.Create))
                 {
-                    PolicyName = cols[0].Trim(),
-                    Department = cols[1].Trim(),
-                    GoogleDriveLink = cols[2].Trim(),
-                    IsActive = true,
-                    CreatedAt = DateTime.UtcNow,
-                    UpdatedAt = DateTime.UtcNow
+                    await file.CopyToAsync(stream);
+                }
+        
+                return Ok(new
+                {
+                    message = "File uploaded successfully.",
+                    fileName = file.FileName,
+                    fileUrl = $"/uploads/HRPolicy/{fileName}"
                 });
             }
-
-            if (policies.Count == 0) return BadRequest("No valid rows found in file.");
-            _db.HRPolicies.AddRange(policies);
-            await _db.SaveChangesAsync();
-            return Ok(new { imported = policies.Count });
+        
+            // CSV Upload - Existing Logic
+            if (ext == ".csv")
+            {
+                using var reader = new StreamReader(file.OpenReadStream());
+        
+                var policies = new List<HRPolicy>();
+        
+                string? line;
+                bool isHeader = true;
+        
+                while ((line = await reader.ReadLineAsync()) != null)
+                {
+                    if (isHeader)
+                    {
+                        isHeader = false;
+                        continue;
+                    }
+        
+                    var cols = line.Split(',');
+        
+                    if (cols.Length < 3) continue;
+        
+                    policies.Add(new HRPolicy
+                    {
+                        PolicyName = cols[0].Trim().Replace("\0", ""),
+                        Department = cols[1].Trim().Replace("\0", ""),
+                        GoogleDriveLink = cols[2].Trim().Replace("\0", ""),
+                        IsActive = true,
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    });
+                }
+        
+                if (policies.Count == 0)
+                    return BadRequest("No valid rows found in file.");
+        
+                _db.HRPolicies.AddRange(policies);
+                await _db.SaveChangesAsync();
+        
+                return Ok(new { imported = policies.Count });
+            }
+        
+            return BadRequest("Unsupported file format.");
         }
+
     }
     // ─── DASHBOARD ────────────────────────────────────────────────────────────
     [ApiController, Route("api/[controller]")]
