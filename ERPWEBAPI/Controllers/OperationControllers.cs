@@ -2469,10 +2469,10 @@ namespace ElevateERP.API.Controllers
             if (file == null || file.Length == 0)
                 return BadRequest("No file uploaded.");
 
-            var allowedExtensions = new[] { ".csv", ".xlsx" };
+            //var allowedExtensions = new[] { ".csv", ".xlsx" };
             var ext = Path.GetExtension(file.FileName).ToLowerInvariant();
-            if (!allowedExtensions.Contains(ext))
-                return BadRequest("Only .csv or .xlsx files are supported.");
+            //if (!allowedExtensions.Contains(ext))
+                //return BadRequest("Only .csv or .xlsx files are supported.");
 
             // CSV parsing example — swap for EPPlus/ClosedXML for xlsx
             using var reader = new StreamReader(file.OpenReadStream());
