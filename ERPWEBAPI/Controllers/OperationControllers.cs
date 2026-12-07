@@ -1267,31 +1267,107 @@ namespace ElevateERP.API.Controllers
         //    return Ok(list);
         //}
 
+        // [HttpPost]
+        // [Consumes("multipart/form-data")]
+        // public async Task<IActionResult> Create(
+        //     [FromForm] DSICreateDto dto,
+        //     [FromForm] IFormFile? document)
+        // {
+        //     try
+        //     {
+        //         if (dto.StaffId <= 0)
+        //             return BadRequest("StaffId is required.");
+
+        //         if (string.IsNullOrWhiteSpace(dto.Problem))
+        //             return BadRequest("Problem is required.");
+
+        //         var isSolved =
+        //             dto.IsSolved?.Equals("true",
+        //             StringComparison.OrdinalIgnoreCase) ?? false;
+
+        //         string? docPath = null;
+
+        //         if (document != null && document.Length > 0)
+        //         {
+        //             docPath = await _storage.UploadAsync(document);
+        //         }
+
+        //         var record = new DSIRecord
+        //         {
+        //             StaffId = dto.StaffId,
+        //             DepartmentId = dto.DepartmentId,
+        //             Problem = dto.Problem,
+        //             Priority = dto.Priority,
+        //             Message = dto.Message ?? "",
+        //             IsSolved = isSolved,
+        //             DocumentPath = docPath,
+        //             RecordDate = dto.RecordDate == default
+        //                 ? DateTime.UtcNow
+        //                 : dto.RecordDate.ToUniversalTime()
+        //         };
+
+        //         _db.DSIRecords.Add(record);
+        //         await _db.SaveChangesAsync();
+
+        //         return Ok(new
+        //         {
+        //             message = "DSI record added successfully."
+        //         });
+        //     }
+        //     catch (Exception ex)
+        //     {
+        //         return StatusCode(500, new
+        //         {
+        //             Message = ex.Message,
+        //             InnerException = ex.InnerException?.Message
+        //         });
+        //     }
+        // }
+        
         [HttpPost]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> Create(
             [FromForm] DSICreateDto dto,
-            IFormFile? document)
+            [FromForm] IFormFile? document)
         {
             try
             {
+                // 1. Validate StaffId
                 if (dto.StaffId <= 0)
                     return BadRequest("StaffId is required.");
-
+        
+                // 2. Validate Problem
                 if (string.IsNullOrWhiteSpace(dto.Problem))
                     return BadRequest("Problem is required.");
-
-                var isSolved =
-                    dto.IsSolved?.Equals("true",
-                    StringComparison.OrdinalIgnoreCase) ?? false;
-
+        
+                // 3. Validate IsSolved
+                var isSolved = dto.IsSolved?.Equals(
+                    "true",
+                    StringComparison.OrdinalIgnoreCase
+                ) ?? false;
+        
                 string? docPath = null;
-
+        
+                // 4. Validate and upload Excel document to Supabase
                 if (document != null && document.Length > 0)
                 {
+                    var allowedExtensions = new[]
+                    {
+                        ".xlsx",
+                        ".xls",
+                        ".csv"
+                    };
+        
+                    var extension = Path.GetExtension(document.FileName)
+                        .ToLowerInvariant();
+        
+                    if (!allowedExtensions.Contains(extension))
+                        return BadRequest("Only Excel files (.xlsx, .xls, .csv) are allowed.");
+        
                     docPath = await _storage.UploadAsync(document);
                 }
-
+        
+                // 5. Create DSI record
                 var record = new DSIRecord
                 {
                     StaffId = dto.StaffId,
@@ -1301,17 +1377,23 @@ namespace ElevateERP.API.Controllers
                     Message = dto.Message ?? "",
                     IsSolved = isSolved,
                     DocumentPath = docPath,
+        
                     RecordDate = dto.RecordDate == default
                         ? DateTime.UtcNow
                         : dto.RecordDate.ToUniversalTime()
                 };
-
+        
+                // 6. Save record in database
                 _db.DSIRecords.Add(record);
+        
                 await _db.SaveChangesAsync();
-
+        
+                // 7. Return success response
                 return Ok(new
                 {
-                    message = "DSI record added successfully."
+                    message = "DSI record added successfully.",
+                    id = record.Id,
+                    documentPath = docPath
                 });
             }
             catch (Exception ex)
@@ -1324,12 +1406,13 @@ namespace ElevateERP.API.Controllers
             }
         }
 
+
         [HttpPut("{id}")]
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> Update(
             int id,
             [FromForm] DSICreateDto dto,
-            IFormFile? document)
+            [FromForm] IFormFile? document)
         {
             try
             {
