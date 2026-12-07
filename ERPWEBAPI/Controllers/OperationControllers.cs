@@ -1328,7 +1328,7 @@ namespace ElevateERP.API.Controllers
         [Consumes("multipart/form-data")]
         public async Task<IActionResult> Create(
             [FromForm] DSICreateDto dto,
-            [FromForm] IFormFile? document)
+             IFormFile? document)
         {
             try
             {
@@ -1414,7 +1414,7 @@ namespace ElevateERP.API.Controllers
         public async Task<IActionResult> Update(
             int id,
             [FromForm] DSICreateDto dto,
-            [FromForm] IFormFile? document)
+             IFormFile? document)
         {
             try
             {
