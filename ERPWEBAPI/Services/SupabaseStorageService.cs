@@ -10,48 +10,109 @@ namespace ERPWEBAPI.Services
     }
    
 
+// public class SupabaseStorageService : IStorageService
+//     {
+//         private readonly HttpClient _httpClient;
+//         private readonly SupabaseSettings _settings;
+
+//         public SupabaseStorageService(
+//             HttpClient httpClient,
+//             IOptions<SupabaseSettings> settings)
+//         {
+//             _httpClient = httpClient;
+//             _settings = settings.Value;
+//         }
+
+//         public async Task<string> UploadAsync(IFormFile file)
+//         {
+//             var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+
+//             using var stream = file.OpenReadStream();
+//             using var content = new StreamContent(stream);
+
+//             content.Headers.ContentType =
+//                 new MediaTypeHeaderValue(file.ContentType);
+
+//             var request = new HttpRequestMessage(
+//                 HttpMethod.Post,
+//                 $"{_settings.Url}/storage/v1/object/{_settings.BucketName}/{fileName}");
+
+//             request.Headers.Add("apikey", _settings.ApiKey);
+//             request.Headers.Authorization =
+//                 new AuthenticationHeaderValue("Bearer", _settings.ApiKey);
+
+//             request.Content = content;
+
+//             var response = await _httpClient.SendAsync(request);
+
+//             if (!response.IsSuccessStatusCode)
+//             {
+//                 var error = await response.Content.ReadAsStringAsync();
+//                 throw new Exception(error);
+//             }
+
+//             return $"{_settings.Url}/storage/v1/object/public/{_settings.BucketName}/{fileName}";
+//         }
+//     }
+    
 public class SupabaseStorageService : IStorageService
+{
+    private readonly HttpClient _httpClient;
+    private readonly SupabaseSettings _settings;
+
+    public SupabaseStorageService(
+        HttpClient httpClient,
+        IOptions<SupabaseSettings> settings)
     {
-        private readonly HttpClient _httpClient;
-        private readonly SupabaseSettings _settings;
-
-        public SupabaseStorageService(
-            HttpClient httpClient,
-            IOptions<SupabaseSettings> settings)
-        {
-            _httpClient = httpClient;
-            _settings = settings.Value;
-        }
-
-        public async Task<string> UploadAsync(IFormFile file)
-        {
-            var fileName = $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
-
-            using var stream = file.OpenReadStream();
-            using var content = new StreamContent(stream);
-
-            content.Headers.ContentType =
-                new MediaTypeHeaderValue(file.ContentType);
-
-            var request = new HttpRequestMessage(
-                HttpMethod.Post,
-                $"{_settings.Url}/storage/v1/object/{_settings.BucketName}/{fileName}");
-
-            request.Headers.Add("apikey", _settings.ApiKey);
-            request.Headers.Authorization =
-                new AuthenticationHeaderValue("Bearer", _settings.ApiKey);
-
-            request.Content = content;
-
-            var response = await _httpClient.SendAsync(request);
-
-            if (!response.IsSuccessStatusCode)
-            {
-                var error = await response.Content.ReadAsStringAsync();
-                throw new Exception(error);
-            }
-
-            return $"{_settings.Url}/storage/v1/object/public/{_settings.BucketName}/{fileName}";
-        }
+        _httpClient = httpClient;
+        _settings = settings.Value;
     }
+
+    public async Task<string> UploadAsync(IFormFile file)
+    {
+        if (file == null || file.Length == 0)
+            throw new Exception("File is empty.");
+
+        var fileName =
+            $"{Guid.NewGuid()}{Path.GetExtension(file.FileName)}";
+
+        var uploadUrl =
+            $"{_settings.Url.TrimEnd('/')}/storage/v1/object/" +
+            $"{_settings.BucketName}/{fileName}";
+
+        using var stream = file.OpenReadStream();
+        using var content = new StreamContent(stream);
+
+        content.Headers.ContentType =
+            new MediaTypeHeaderValue(
+                string.IsNullOrWhiteSpace(file.ContentType)
+                    ? "application/octet-stream"
+                    : file.ContentType);
+
+        using var request = new HttpRequestMessage(
+            HttpMethod.Post, uploadUrl);
+
+        // New Supabase secret key: apikey header only
+        request.Headers.Add("apikey", _settings.ApiKey);
+
+        request.Content = content;
+
+        using var response =
+            await _httpClient.SendAsync(request);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            var error =
+                await response.Content.ReadAsStringAsync();
+
+            throw new Exception(
+                $"Supabase upload failed: {response.StatusCode} - {error}");
+        }
+
+        return
+            $"{_settings.Url.TrimEnd('/')}/storage/v1/object/public/" +
+            $"{_settings.BucketName}/{fileName}";
+    }
+}
+
 }
