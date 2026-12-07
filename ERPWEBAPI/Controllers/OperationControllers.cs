@@ -1398,6 +1398,8 @@ namespace ElevateERP.API.Controllers
             }
             catch (Exception ex)
             {
+                Console.WriteLine("DSI ERROR: " + ex);
+            
                 return StatusCode(500, new
                 {
                     Message = ex.Message,
