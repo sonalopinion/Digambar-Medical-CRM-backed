@@ -102,6 +102,12 @@ public async Task<string> UploadAsync(IFormFile file)
         HttpMethod.Post, uploadUrl);
 
     request.Headers.Add("apikey", _settings.ApiKey);
+    
+    request.Headers.Authorization =
+    new AuthenticationHeaderValue(
+        "Bearer",
+        _settings.AuthorizationToken);
+        
     request.Content = content;
 
     using var response = await _httpClient.SendAsync(request);
