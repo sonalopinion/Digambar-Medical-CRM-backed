@@ -1349,24 +1349,29 @@ namespace ElevateERP.API.Controllers
                 string? docPath = null;
         
                 // 4. Validate and upload Excel document to Supabase
+                // if (document != null && document.Length > 0)
+                // {
+                //     var allowedExtensions = new[]
+                //     {
+                //         ".xlsx",
+                //         ".xls",
+                //         ".csv"
+                //     };
+        
+                //     var extension = Path.GetExtension(document.FileName)
+                //         .ToLowerInvariant();
+        
+                //     if (!allowedExtensions.Contains(extension))
+                //         return BadRequest("Only Excel files (.xlsx, .xls, .csv) are allowed.");
+        
+                //     docPath = await _storage.UploadAsync(document);
+                // }
+                // 4. Upload Excel document to Supabase
                 if (document != null && document.Length > 0)
                 {
-                    var allowedExtensions = new[]
-                    {
-                        ".xlsx",
-                        ".xls",
-                        ".csv"
-                    };
-        
-                    var extension = Path.GetExtension(document.FileName)
-                        .ToLowerInvariant();
-        
-                    if (!allowedExtensions.Contains(extension))
-                        return BadRequest("Only Excel files (.xlsx, .xls, .csv) are allowed.");
-        
                     docPath = await _storage.UploadAsync(document);
                 }
-        
+
                 // 5. Create DSI record
                 var record = new DSIRecord
                 {
