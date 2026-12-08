@@ -227,6 +227,8 @@ app.UseExceptionHandler(appBuilder =>
 app.MapGet("/", () => "Digambar Medical CRM API is running!");
 app.UseHttpsRedirection();
 
+app.UseStaticFiles();
+
 app.UseRouting();
 
 // app.UseCors("ReactPolicy");
