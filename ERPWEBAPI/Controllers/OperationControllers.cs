@@ -2783,8 +2783,10 @@ namespace ElevateERP.API.Controllers
             //.CountAsync(d => d.RecordDate.Date == today);
 
 
+            // var dsiScore = await _db.DSIRecords
+            //     .CountAsync(d => d.RecordDate.Date == today && !d.IsSolved);
             var dsiScore = await _db.DSIRecords
-                .CountAsync(d => d.RecordDate.Date == today && !d.IsSolved);
+    .CountAsync(d => !d.IsSolved);
 
 
             // Leaderboard Top 5
