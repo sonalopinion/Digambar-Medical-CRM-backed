@@ -2758,7 +2758,7 @@ namespace ElevateERP.API.Controllers
             //         t.EndDate.Value.Date == today &&
             //         t.Status != "Done");
             // Tasks Completed Today
-            var completedTasksToday = await _db.Tasks
+            var tasksDue = await _db.Tasks
                 .CountAsync(t =>
                     t.EndDate.HasValue &&
                     t.EndDate.Value.Date == today &&
