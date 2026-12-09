@@ -942,13 +942,14 @@ namespace ElevateERP.API.Controllers
     {
         private readonly AppDbContext _db;
         private readonly IWebHostEnvironment _env;
-
+        private readonly IStorageService _storage;
         // IWebHostEnvironment is injected so we can resolve the wwwroot
         // path for saving uploaded attachments.
-        public TasksController(AppDbContext db, IWebHostEnvironment env)
+        public TasksController(AppDbContext db, IWebHostEnvironment env,IStorageService storage)
         {
             _db = db;
             _env = env;
+            _storage = storage;
         }
 
         // ----------------------------------------------------------
@@ -1029,7 +1030,14 @@ namespace ElevateERP.API.Controllers
                 return BadRequest("Task details are required.");
 
             // Save attachment once and reuse the path across all created tasks.
-            string? attachmentPath = await SaveAttachmentAsync(dto.Attachment);
+            //string? attachmentPath = await SaveAttachmentAsync(dto.Attachment);
+
+            string? attachmentPath = null;
+
+            if (dto.Attachment != null && dto.Attachment.Length > 0)
+            {
+                attachmentPath = await _storage.UploadAsync(dto.Attachment);
+            }
 
             var newTasks = dto.AssignedToStaffIds.Select(staffId => new TaskItem
             {
