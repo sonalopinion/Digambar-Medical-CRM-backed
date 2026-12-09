@@ -2703,20 +2703,27 @@ namespace ElevateERP.API.Controllers
             var last30Days = today.AddDays(-30);
 
             // Total Active Staff
-            var totalStaff = await _db.Staff
-                .CountAsync(s => s.IsActive);
+            // var totalStaff = await _db.Staff
+            //     .CountAsync(s => s.IsActive);
+            // Total Staff - Count ALL records from Staff table
+            var totalStaff = await _db.Staff.CountAsync();
+            
 
             // Present Today
+            // var presentToday = await _db.Attendances
+            //     .CountAsync(a =>
+            //         a.Date.Date == today &&
+            //         a.Status == "Present");
+            // Total Attendance Records Today - All Statuses
             var presentToday = await _db.Attendances
-                .CountAsync(a =>
-                    a.Date.Date == today &&
-                    a.Status == "Present");
+                .CountAsync(a => a.Date.Date == today);
 
             // Clocked Out / Absent
             var clockedOut = await _db.Attendances
                 .CountAsync(a =>
                     a.Date.Date == today &&
                     a.Status == "Absent");
+            // var clockedOut= totalStaff -presentToday;
 
             // Leaves Today
             //var leavesToday = await _db.Leaves
@@ -2731,20 +2738,31 @@ namespace ElevateERP.API.Controllers
             //l.EndDate.Date >= today);
 
             //var leavesToday =  await _db.Leaves.CountAsync();
-            var records = await _db.Leaves
-    .Where(l => l.StartDate.Date <= today &&
-                l.EndDate.Date >= today)
-    .ToListAsync();
+    //         var records = await _db.Leaves
+    // .Where(l => l.StartDate.Date <= today &&
+    //             l.EndDate.Date >= today)
+    // .ToListAsync();
 
-            var leavesToday = records.Count;
+    //         var leavesToday = records.Count;
+    // Leaves Today - Based on StartDate and EndDate only
+            var leavesToday = await _db.Leaves
+                .CountAsync(l =>
+                    l.StartDate.Date <= today &&
+                    l.EndDate.Date >= today);
 
 
             // Tasks Due Today
-            var tasksDue = await _db.Tasks
+            // var tasksDue = await _db.Tasks
+            //     .CountAsync(t =>
+            //         t.EndDate.HasValue &&
+            //         t.EndDate.Value.Date == today &&
+            //         t.Status != "Done");
+            // Tasks Completed Today
+            var completedTasksToday = await _db.Tasks
                 .CountAsync(t =>
                     t.EndDate.HasValue &&
                     t.EndDate.Value.Date == today &&
-                    t.Status != "Done");
+                    t.Status == "Completed");
 
             // Pending Reviews
             var pendingReviews = await _db.Performances
@@ -2754,7 +2772,10 @@ namespace ElevateERP.API.Controllers
             //var newFeedbacks = await _db.Feedbacks
             //    .CountAsync(f =>
             //        f.CreatedAt.Date >= last7Days);
-            var newFeedbacks = await _db.Feedbacks.CountAsync();
+            // var newFeedbacks = await _db.Feedbacks.CountAsync();
+            // Total New Feedbacks Today
+            var newFeedbacks = await _db.Feedbacks
+                .CountAsync(f => f.CreatedAt.Date == today);
 
             // DSI Average Today
 
