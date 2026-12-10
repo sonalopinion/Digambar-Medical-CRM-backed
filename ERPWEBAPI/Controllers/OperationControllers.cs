@@ -1167,12 +1167,12 @@ namespace ElevateERP.API.Controllers
         // DELETE api/tasks/{id}
         // No changes needed from original — kept intact.
         // ----------------------------------------------------------
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
-        {
-            var task = await _db.Tasks.FindAsync(id);
-            if (task == null)
-                return NotFound();
+        //[HttpDelete("{id}")]
+        //public async Task<IActionResult> Delete(int id)
+       // {
+         //   var task = await _db.Tasks.FindAsync(id);
+          //  if (task == null)
+           //     return NotFound();
 
             // Clean up attachment file from disk when task is deleted
             //if (!string.IsNullOrEmpty(task.AttachmentPath))
@@ -1182,9 +1182,23 @@ namespace ElevateERP.API.Controllers
                //     System.IO.File.Delete(filePath);
             //}
 
-            _db.Tasks.Remove(task);
+         //   _db.Tasks.Remove(task);
+          //  await _db.SaveChangesAsync();
+        //    return Ok();
+        //}
+        
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var item = await _db.Items.FindAsync(id);
+        
+            if (item == null)
+                return NotFound(new { message = "Record not found" });
+        
+            _db.Items.Remove(item);
             await _db.SaveChangesAsync();
-            return Ok();
+        
+            return Ok(new { message = "Record deleted successfully" });
         }
 
         // ----------------------------------------------------------
