@@ -1191,23 +1191,23 @@ namespace ElevateERP.API.Controllers
         // Private helper: saves an uploaded IFormFile to wwwroot/attachments
         // and returns the relative web path, or null if no file provided.
         // ----------------------------------------------------------
-        private async Task<string?> SaveAttachmentAsync(IFormFile? file)
-        {
-            if (file == null || file.Length == 0)
-                return null;
+        //private async Task<string?> SaveAttachmentAsync(IFormFile? file)
+        //{
+         //   if (file == null || file.Length == 0)
+          //      return null;
 
-            var folder = Path.Combine(_env.WebRootPath, "attachments");
-            Directory.CreateDirectory(folder);
+           // var folder = Path.Combine(_env.WebRootPath, "attachments");
+           // Directory.CreateDirectory(folder);
 
             // Use a GUID prefix to avoid filename collisions
-            var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
-            var fullPath = Path.Combine(folder, fileName);
+           // var fileName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
+            //var fullPath = Path.Combine(folder, fileName);
 
-            await using var stream = new FileStream(fullPath, FileMode.Create);
-            await file.CopyToAsync(stream);
+           // await using var stream = new FileStream(fullPath, FileMode.Create);
+           // await file.CopyToAsync(stream);
 
-            return $"/attachments/{fileName}";
-        }
+           // return $"/attachments/{fileName}";
+       // }
     }
 
     // ─── DSI ──────────────────────────────────────────────────────────────────
