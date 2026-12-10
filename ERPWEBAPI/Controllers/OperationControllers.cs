@@ -941,7 +941,7 @@ namespace ElevateERP.API.Controllers
     public class TasksController : ControllerBase
     {
         private readonly AppDbContext _db;
-        //private readonly IWebHostEnvironment _env;
+       
         private readonly IStorageService _storage;
         // IWebHostEnvironment is injected so we can resolve the wwwroot
         // path for saving uploaded attachments.
@@ -1197,18 +1197,7 @@ namespace ElevateERP.API.Controllers
                 return NotFound(new { message = "Task not found" });
         
             // Delete attachment file
-            if (!string.IsNullOrEmpty(task.AttachmentPath))
-            {
-                var filePath = Path.Combine(
-                    _env.WebRootPath,
-                    task.AttachmentPath.TrimStart('/')
-                );
-        
-                if (System.IO.File.Exists(filePath))
-                {
-                    System.IO.File.Delete(filePath);
-                }
-            }
+           
         
             _db.Tasks.Remove(task);
             await _db.SaveChangesAsync();
