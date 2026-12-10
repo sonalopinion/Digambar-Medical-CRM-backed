@@ -1187,18 +1187,33 @@ namespace ElevateERP.API.Controllers
         //    return Ok();
         //}
         
+       // DELETE api/tasks/{id}
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
-            var item = await _db.Items.FindAsync(id);
+            var task = await _db.Tasks.FindAsync(id);
         
-            if (item == null)
-                return NotFound(new { message = "Record not found" });
+            if (task == null)
+                return NotFound(new { message = "Task not found" });
         
-            _db.Items.Remove(item);
+            // Delete attachment file
+            if (!string.IsNullOrEmpty(task.AttachmentPath))
+            {
+                var filePath = Path.Combine(
+                    _env.WebRootPath,
+                    task.AttachmentPath.TrimStart('/')
+                );
+        
+                if (System.IO.File.Exists(filePath))
+                {
+                    System.IO.File.Delete(filePath);
+                }
+            }
+        
+            _db.Tasks.Remove(task);
             await _db.SaveChangesAsync();
         
-            return Ok(new { message = "Record deleted successfully" });
+            return Ok(new { message = "Task deleted successfully" });
         }
 
         // ----------------------------------------------------------
